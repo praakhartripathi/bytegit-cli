@@ -1,0 +1,8 @@
+#!/bin/bash
+# Rebuild if the jar doesn't exist, otherwise just run it
+if [ ! -f "target/mygit-cli-1.0-SNAPSHOT.jar" ]; then
+    echo "Building project first..."
+    mvn clean package -q -DskipTests
+fi
+
+java -jar target/mygit-cli-1.0-SNAPSHOT.jar "$@"
